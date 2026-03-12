@@ -40,7 +40,7 @@ public class OrderService {
             orderItem.setOrder(order);
             orderItem.setProduct(product);
             orderItem.setQuantity(itemRequest.quantity());
-            orderItem.setPrice(product.getPrice());
+            orderItem.setUnitPrice(product.getPrice());
 
             order.getItems().add(orderItem);
 
@@ -55,12 +55,14 @@ public class OrderService {
         return saved;
     }
 
+    @Transactional(readOnly = true)
     public Order getOrderById(Long id) {
         log.info("Fetching order with id: {}", id);
         return orderRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Order not found with id: " + id));
     }
 
+    @Transactional(readOnly = true)
     public List<Order> getAllOrders() {
         log.info("Fetching all orders");
         return orderRepository.findAll();
