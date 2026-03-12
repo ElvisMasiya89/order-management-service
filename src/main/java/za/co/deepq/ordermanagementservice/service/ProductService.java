@@ -18,6 +18,7 @@ public class ProductService {
 
     private final ProductRepository productRepository;
 
+    @Transactional
     public Product createProduct(CreateProductRequest request) {
         log.info("Creating product: {}", request.name());
         Product product = new Product();
